@@ -28,11 +28,21 @@ int main() {
 	cout << "After Subtraction:";
 	cout << R << endl;
 
+	if ((*H[0]).LessByQuantity(*H[1])) 
+		cout << "True" << endl;
+	else
+		cout << "false" << endl;
+
+	if ((*H[0]).GreaterByQuantity(*H[1]))
+		cout << "True" << endl;
+	else
+		cout << "false" << endl;
 
 
-
-
-
+	if ((*H[0]).EqualByQuantity(*H[1]))
+		cout << "True" << endl;
+	else
+		cout << "false" << endl;
 
 
 	/*HugeNum R(5);

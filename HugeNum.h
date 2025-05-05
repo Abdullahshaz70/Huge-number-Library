@@ -22,6 +22,10 @@ public:
 	HugeNum AddByQuantity(const HugeNum&);
 	HugeNum SubByQuantity(const HugeNum&);
 
+	bool LessByQuantity(const HugeNum&)const;
+	bool GreaterByQuantity(const HugeNum&)const;
+	bool EqualByQuantity(const HugeNum&)const;
+
 	int& operator[](int index);
 	int operator[](int index)const;
 

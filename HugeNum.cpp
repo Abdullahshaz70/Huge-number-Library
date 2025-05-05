@@ -90,7 +90,6 @@ HugeNum HugeNum::AddByQuantity(const HugeNum& B) {
 	R.trim();
 	return R;
 }
-
 HugeNum HugeNum::SubByQuantity(const HugeNum& B) {
 	HugeNum R(I.size() , 0);
 
@@ -114,6 +113,25 @@ HugeNum HugeNum::SubByQuantity(const HugeNum& B) {
 	R.trim();
 	return R;
 
+}
+
+bool HugeNum::LessByQuantity(const HugeNum& B)const{
+
+	if (I.size() != B.I.size())
+		return I.size() < B.I.size();
+
+	for (int i = I.size() - 1; i >= 0; i--) {
+		if (I[i] != B.I[i])
+			return I[i] < B.I[i];
+	}
+	
+	return false;
+}
+bool HugeNum::GreaterByQuantity(const HugeNum& B)const {
+	return B.LessByQuantity(*this);
+}
+bool HugeNum::EqualByQuantity(const HugeNum& B)const {
+	return !LessByQuantity(B) and !B.LessByQuantity(*this);
 }
 
 

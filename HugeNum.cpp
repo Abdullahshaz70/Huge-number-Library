@@ -1,5 +1,6 @@
 #include "HugeNum.h"
 
+
 HugeNum::HugeNum(int size) {
 	I.resize(size);
 	isNeg = false;
@@ -33,6 +34,9 @@ HugeNum::HugeNum(ifstream& rdr) {
 
 
 }
+bool isDigit(char n) {
+	return n >= '0' or n <= '9';
+}
 
 ostream& operator<<(ostream& h, const HugeNum& T) {
 
@@ -44,6 +48,38 @@ ostream& operator<<(ostream& h, const HugeNum& T) {
 
 	return h;
 }
+istream& operator>>(istream& h, HugeNum& T) {
+
+	string input;
+	h >> input;
+
+	T.isNeg = false;
+	T.I.clear();
+
+	int lIndex = 0;
+
+	if (input[0] == '-') {
+		T.isNeg = true;
+		lIndex = 1;
+	}
+
+	for (int i = input.length() - 1; i >= lIndex; i--) {
+		if (isDigit(input[i])) {
+			T.I.push_back(input[i] - '0');
+		}
+		else {
+			T.I.clear();
+			T.I.push_back(0); 
+			T.isNeg = false;
+			break;
+		}
+	}
+	
+
+	T.trim();
+	return h;
+}
+
 
 int& HugeNum::operator[](int index) {
 	return I[index];
@@ -56,7 +92,6 @@ int HugeNum::operator[](int index)const {
 	return 0;
 
 }
-
 void HugeNum::trim() {
 	int i = I.size() - 1;
 	while (i > 0 and I[i] == 0) {
@@ -65,7 +100,7 @@ void HugeNum::trim() {
 	}
 }
 
-HugeNum HugeNum::AddByQuantity(const HugeNum& B) {
+HugeNum HugeNum::AddByQuantity(const HugeNum& B)const  {
 
 	int maxSize = max(I.size(), B.I.size());
 
@@ -90,7 +125,7 @@ HugeNum HugeNum::AddByQuantity(const HugeNum& B) {
 	R.trim();
 	return R;
 }
-HugeNum HugeNum::SubByQuantity(const HugeNum& B) {
+HugeNum HugeNum::SubByQuantity(const HugeNum& B)const {
 	HugeNum R(I.size() , 0);
 
 	int borrow = 0;
@@ -138,4 +173,111 @@ bool HugeNum::EqualByQuantity(const HugeNum& B)const {
 void HugeNum::print()const {
 	for (int i = 0; i < I.size(); i++)
 		cout << I[i];
+}
+
+
+HugeNum HugeNum::operator+(const HugeNum&B)const {
+
+	HugeNum R(0);
+	if (isNeg == B.isNeg) {
+		R = AddByQuantity(B);
+		R.isNeg = isNeg;
+	}
+	else {
+		if (this->LessByQuantity(B)) {
+			R = B.SubByQuantity(*this);
+			R.isNeg = B.isNeg;
+		}
+		else {
+			R = SubByQuantity(B);
+			R.isNeg = isNeg;
+		}
+	}
+
+	R.trim();
+	return R;
+
+}
+HugeNum HugeNum::operator-(const HugeNum&B)const {
+
+	HugeNum R(0);
+
+	if (isNeg != B.isNeg) {
+		R = AddByQuantity(B);
+		R.isNeg = isNeg;
+	}
+	else {
+
+		if (this->LessByQuantity(B)) {
+			R = B.SubByQuantity(*this);
+			R.isNeg = !isNeg;
+		}
+		else {
+			R = SubByQuantity(B);
+			R.isNeg = isNeg;
+		}
+	}
+	
+	R.trim();
+	return R;
+
+}
+
+bool HugeNum::operator==(const HugeNum& B) const {
+	return EqualByQuantity(B);
+}
+bool HugeNum::operator!=(const HugeNum& B) const {
+	return !EqualByQuantity(B);
+}
+bool HugeNum::operator<(const HugeNum& B) const {
+	return this->LessByQuantity(B);
+}
+bool HugeNum::operator>(const HugeNum& B) const {
+	return this->GreaterByQuantity(B);
+}
+bool HugeNum::operator<=(const HugeNum& B) const {
+	return LessByQuantity(B) or EqualByQuantity(B);
+}
+bool HugeNum::operator>=(const HugeNum& B) const {
+	return GreaterByQuantity(B) or EqualByQuantity(B);
+}
+
+HugeNum& HugeNum::operator++() {
+	*this = *this + HugeNum(1,1); 
+	return *this;
+}
+HugeNum HugeNum::operator++(int) {
+
+	HugeNum temp = *this;
+	*this = *this + HugeNum(1,1);
+	return temp;
+	
+}
+HugeNum& HugeNum::operator--() {
+	*this = *this - HugeNum(1,1);
+	return *this;
+}
+HugeNum HugeNum::operator--(int) {
+	HugeNum temp = *this;
+	*this = *this - HugeNum(1,1);
+	return temp;
+}
+
+HugeNum& HugeNum::operator+=(const HugeNum& B) {
+	*this = *this + B;
+	return *this;
+}
+HugeNum& HugeNum::operator-=(const HugeNum& B) {
+	*this = *this - B;
+	return *this;
+}
+
+HugeNum HugeNum::operator-() const {
+	HugeNum R = *this;
+	if (this->isNeg)
+		R.isNeg = false;
+	else
+		R.isNeg = true;
+
+	return R;
 }

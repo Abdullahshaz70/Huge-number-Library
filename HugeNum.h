@@ -11,16 +11,13 @@ class HugeNum
 	bool isNeg;
 
 	friend ostream& operator<<(ostream&, const HugeNum&);
-public:
-
+	friend istream& operator>>(istream&,  HugeNum&);
 	void trim();
-	HugeNum(int size);
-	HugeNum(int size, int val);
-	HugeNum(ifstream& rdr);
+
 	void print()const;
 
-	HugeNum AddByQuantity(const HugeNum&);
-	HugeNum SubByQuantity(const HugeNum&);
+	HugeNum AddByQuantity(const HugeNum&)const;
+	HugeNum SubByQuantity(const HugeNum&)const;
 
 	bool LessByQuantity(const HugeNum&)const;
 	bool GreaterByQuantity(const HugeNum&)const;
@@ -28,6 +25,32 @@ public:
 
 	int& operator[](int index);
 	int operator[](int index)const;
+
+public:
+	
+	HugeNum(int size);
+	HugeNum(int size, int val);
+	HugeNum(ifstream& rdr);
+
+	HugeNum operator+(const HugeNum&)const;
+	HugeNum operator-(const HugeNum&)const;
+
+	bool operator==(const HugeNum& B) const;
+	bool operator!=(const HugeNum& B) const;
+	bool operator<(const HugeNum& B) const;
+	bool operator>(const HugeNum& B) const;
+	bool operator<=(const HugeNum& B) const;
+	bool operator>=(const HugeNum& B) const;
+
+	HugeNum& operator++();     
+	HugeNum operator++(int);   
+	HugeNum& operator--();    
+	HugeNum operator--(int);
+
+	HugeNum& operator+=(const HugeNum& B);
+	HugeNum& operator-=(const HugeNum& B);
+	HugeNum operator-() const;
+
 
 };
 

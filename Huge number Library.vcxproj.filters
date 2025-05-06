@@ -31,5 +31,8 @@
     <Text Include="a.txt">
       <Filter>Source Files</Filter>
     </Text>
+    <Text Include="b.txt">
+      <Filter>Source Files</Filter>
+    </Text>
   </ItemGroup>
 </Project>

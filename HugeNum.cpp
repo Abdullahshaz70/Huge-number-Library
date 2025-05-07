@@ -49,6 +49,19 @@ HugeNum::HugeNum(const HugeNum& B) {
 bool isDigit(char n) {
 	return n >= '0' or n <= '9';
 }
+bool HugeNum::isOdd(const HugeNum& num) {
+	return num.I[0] % 2 != 0;
+}
+void HugeNum::divideByTwo(HugeNum& num) {
+	int carry = 0;
+	for (int i = num.I.size() - 1; i >= 0; i--) {
+		int current = carry * 10 + num.I[i];
+		num.I[i] = current / 2;
+		carry = current % 2;
+	}
+	num.trim();
+}
+
 
 ostream& operator<<(ostream& h, const HugeNum& T) {
 
@@ -283,7 +296,6 @@ HugeNum& HugeNum::operator-=(const HugeNum& B) {
 	*this = *this - B;
 	return *this;
 }
-
 HugeNum HugeNum::operator-() const {
 	HugeNum R = *this;
 	if (this->isNeg)
@@ -293,7 +305,6 @@ HugeNum HugeNum::operator-() const {
 
 	return R;
 }
-
 HugeNum& HugeNum::operator=(const HugeNum& B) {
 	if (this == &B)
 		return *this; 
@@ -301,5 +312,107 @@ HugeNum& HugeNum::operator=(const HugeNum& B) {
 	isNeg = B.isNeg;
 	I = B.I; 
 
+	return *this;
+}
+
+
+HugeNum HugeNum::operator*(const HugeNum& B) {
+	HugeNum A = *this;
+	HugeNum B_copy = B;
+	HugeNum R(1, 0);
+
+	bool h = (A.isNeg != B_copy.isNeg);
+
+	while (!(B_copy.I.size() == 1 and B_copy.I[0] == 0)) {
+		if (isOdd(B_copy))
+			R += A;
+
+		A = A.AddByQuantity(A);
+		divideByTwo(B_copy);
+	}
+
+	R.isNeg = h;
+	R.trim();
+	return R;
+}
+HugeNum HugeNum::operator/(const HugeNum& B) {
+	HugeNum dividend = *this;
+	HugeNum divisor = B;
+	HugeNum Q = HugeNum(1, 0);
+
+	bool h = (isNeg != B.isNeg);
+
+	if (B.I.size() == 1 and B.I[0] == 0)
+		return HugeNum(1, 0);
+	if (dividend.I.size() == 1 and dividend.I[0] == 0)
+		return Q;
+
+	dividend.isNeg = false;
+	divisor.isNeg = false;
+
+	while (dividend >= divisor) {
+
+		HugeNum tempDivisor = divisor;
+		HugeNum tempQuotient(1, 1);
+
+		while (dividend >= (tempDivisor + tempDivisor)) {
+			tempDivisor += tempDivisor;
+			tempQuotient += tempQuotient;
+		}
+
+		dividend -= tempDivisor;
+		Q += tempQuotient;
+
+	}
+	Q.isNeg = h;
+	Q.trim();
+	return Q;
+
+}
+HugeNum HugeNum::operator%(const HugeNum& B) {
+	HugeNum dividend = *this;
+	HugeNum divisor = B;
+	HugeNum Q = HugeNum(1, 0);
+
+	bool h = (isNeg != B.isNeg);
+
+	if (B.I.size() == 1 and B.I[0] == 0)
+		return HugeNum(1, 0);
+	if (dividend.I.size() == 1 and dividend.I[0] == 0)
+		return Q;
+
+	dividend.isNeg = false;
+	divisor.isNeg = false;
+
+	while (dividend >= divisor) {
+
+		HugeNum tempDivisor = divisor;
+		HugeNum tempQuotient(1, 1);
+
+		while (dividend >= (tempDivisor + tempDivisor)) {
+			tempDivisor += tempDivisor;
+			tempQuotient += tempQuotient;
+		}
+
+		dividend -= tempDivisor;
+		Q += tempQuotient;
+
+	}
+	dividend.isNeg = isNeg;
+	dividend.trim();
+	return dividend;
+
+}
+
+HugeNum& HugeNum::operator*=(const HugeNum& B) {
+	*this = *this * B;
+	return *this;
+}
+HugeNum& HugeNum::operator/=(const HugeNum& B) {
+	*this = *this / B;
+	return *this;
+}
+HugeNum& HugeNum::operator%=(const HugeNum& B) {
+	*this = *this % B;
 	return *this;
 }

@@ -26,7 +26,12 @@ class HugeNum
 	int& operator[](int index);
 	int operator[](int index)const;
 
+	bool isOdd(const HugeNum& num);
+	void divideByTwo(HugeNum& num);
+	
+	
 public:
+
 	HugeNum();
 	HugeNum(const HugeNum& B);
 	HugeNum(int size);
@@ -35,6 +40,11 @@ public:
 
 	HugeNum operator+(const HugeNum&)const;
 	HugeNum operator-(const HugeNum&)const;
+	HugeNum operator*(const HugeNum& B);
+	HugeNum operator/(const HugeNum& B);
+	HugeNum operator%(const HugeNum& B);
+
+	HugeNum& operator=(const HugeNum&);
 
 	bool operator==(const HugeNum& B) const;
 	bool operator!=(const HugeNum& B) const;
@@ -50,8 +60,13 @@ public:
 
 	HugeNum& operator+=(const HugeNum& B);
 	HugeNum& operator-=(const HugeNum& B);
+	HugeNum& operator*=(const HugeNum& B);
+	HugeNum& operator/=(const HugeNum& B);
+	HugeNum& operator%=(const HugeNum& B);
+
 	HugeNum operator-() const;
-	HugeNum& operator=(const HugeNum&);
+
+
 
 
 };

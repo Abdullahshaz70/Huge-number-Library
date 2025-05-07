@@ -1,7 +1,7 @@
 #include"HugeNum.h"
 using namespace std;
 
-int main() {
+int main1() {
 	//Alocation
 	ifstream rdr("a.txt");
 	int size;
@@ -17,15 +17,15 @@ int main() {
 
 	HugeNum R = *H[0] + *H[1];
 
-	cout << R;
+    cout << R << endl << endl;
+
+    HugeNum S = *H[0] * *H[1];
+
+    cout << "S: " << S << endl << endl;
 
 
 
-    HugeNum S = R;
-
-    cout << endl << endl;
-
-    cout << S << endl;
+  
 
 
 
@@ -75,13 +75,12 @@ int main() {
 	HugeNum Y(rdr);
 	cout << Y << endl;*/
 
+   
+
 	return 0;
 }
 
-
-
-
-int main78() {
+int main() {
     // === File Input ===
     ifstream rdr("a.txt");
     ofstream wtr("b.txt");
@@ -98,60 +97,96 @@ int main78() {
         H[i] = new HugeNum(rdr);
     }
 
-    // === Print all numbers ===
+    // === Print All Numbers ===
     cout << "=== HugeNum Objects from File ===" << endl;
     for (int i = 0; i < size; i++) {
         cout << "H[" << i << "] = " << *H[i] << endl;
     }
 
     if (size >= 2) {
-        cout << "\n=== Sample Operations Between H[0] and H[2] ===" << endl;
+        cout << "\n=== Sample Operations Between H[0] and H[1] ===" << endl;
 
         // Basic Arithmetic
-        HugeNum sum = *H[0] + *H[2];
-        HugeNum diff = *H[0] - *H[2];
+        HugeNum sum = *H[0] + *H[1];
+        HugeNum diff = *H[0] - *H[1];
+        HugeNum product = *H[0] * *H[1];
         HugeNum neg = -(*H[0]);
 
-        cout << "H[0] + H[2] = " << sum << endl;
-        cout << "H[0] - H[2] = " << diff << endl;
+        cout << "H[0] + H[1] = " << sum << endl;
+        cout << "H[0] - H[1] = " << diff << endl;
+        cout << "H[0] * H[1] = " << product << endl;
         cout << "-H[0] = " << neg << endl;
 
+        // Division and Modulus
+        cout << "\n=== Division and Modulus ===" << endl;
+        try {
+            HugeNum quotient = *H[0] / *H[1];
+            HugeNum remainder = *H[0] % *H[1];
+            cout << "H[0] / H[1] = " << quotient << endl;
+            cout << "H[0] % H[1] = " << remainder << endl;
+        }
+        catch (const runtime_error& e) {
+            cout << "Error: " << e.what() << endl;
+        }
+
         // Comparisons
+        cout << "\n=== Comparisons ===" << endl;
         cout << boolalpha;
-        cout << "H[0] == H[2]: " << (*H[0] == *H[2]) << endl;
-        cout << "H[0] < H[2]: " << (*H[0] < *H[2]) << endl;
-        cout << "H[0] > H[2]: " << (*H[0] > *H[2]) << endl;
-        cout << "H[0] <= H[2]: " << (*H[0] <= *H[2]) << endl;
-        cout << "H[0] >= H[2]: " << (*H[0] >= *H[2]) << endl;
+        cout << "H[0] == H[1]: " << (*H[0] == *H[1]) << endl;
+        cout << "H[0] < H[1]: " << (*H[0] < *H[1]) << endl;
+        cout << "H[0] > H[1]: " << (*H[0] > *H[1]) << endl;
+        cout << "H[0] <= H[1]: " << (*H[0] <= *H[1]) << endl;
+        cout << "H[0] >= H[1]: " << (*H[0] >= *H[1]) << endl;
 
         // Increment/Decrement
-        cout << "\n--- Increment/Decrement ---" << endl;
+        cout << "\n=== Increment/Decrement ===" << endl;
         cout << "++H[0] = " << ++(*H[0]) << endl;
-        cout << "H[2]++ = " << (*H[2])++ << " (post)" << endl;
-        cout << "H[2] after post++ = " << *H[2] << endl;
+        cout << "H[1]++ = " << (*H[1])++ << " (post)" << endl;
+        cout << "H[1] after post++ = " << *H[1] << endl;
         cout << "--H[0] = " << --(*H[0]) << endl;
-        cout << "H[2]-- = " << (*H[2])-- << " (post)" << endl;
-        cout << "H[2] after post-- = " << *H[2] << endl;
+        cout << "H[1]-- = " << (*H[1])-- << " (post)" << endl;
+        cout << "H[1] after post-- = " << *H[1] << endl;
 
         // Compound Assignment
-        cout << "\n--- Compound Assignment ---" << endl;
-        *H[0] += *H[2];
-        cout << "H[0] += H[2] = " << *H[0] << endl;
-        *H[0] -= *H[2];
-        cout << "H[0] -= H[2] = " << *H[0] << endl;
+        cout << "\n=== Compound Assignment ===" << endl;
+        *H[0] += *H[1];
+        cout << "H[0] += H[1] = " << *H[0] << endl;
+        *H[0] -= *H[1];
+        cout << "H[0] -= H[1] = " << *H[0] << endl;
+        *H[0] *= *H[1];
+        cout << "H[0] *= H[1] = " << *H[0] << endl;
 
-        cout << "=== HugeNum Objects into File ===" << endl;
+        try {
+            *H[0] /= *H[1];
+            cout << "H[0] /= H[1] = " << *H[0] << endl;
+        }
+        catch (const runtime_error& e) {
+            cout << "Division by zero error in '/=': " << e.what() << endl;
+        }
+
+        try {
+            *H[0] %= *H[1];
+            cout << "H[0] %= H[1] = " << *H[0] << endl;
+        }
+        catch (const runtime_error& e) {
+            cout << "Modulo by zero error in '%=': " << e.what() << endl;
+        }
+
+        // Writing results to file
+        cout << "\n=== Writing to Output File ===" << endl;
         for (int i = 0; i < size; i++) {
             wtr << "H[" << i << "] = " << *H[i] << endl;
         }
-
-       
     }
-    
+
     // === Clean Up ===
     for (int i = 0; i < size; i++)
         delete H[i];
     delete[] H;
 
+    rdr.close();
+    wtr.close();
+
+    cout << "\n=== Program Completed Successfully ===" << endl;
     return 0;
 }

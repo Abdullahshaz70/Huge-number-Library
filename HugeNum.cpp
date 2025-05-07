@@ -12,7 +12,6 @@ HugeNum::HugeNum(int size, int val) {
 
 	isNeg = false;
 }
-
 HugeNum::HugeNum(ifstream& rdr) {
 	isNeg = false;
 
@@ -34,6 +33,19 @@ HugeNum::HugeNum(ifstream& rdr) {
 
 
 }
+
+HugeNum::HugeNum() {
+	isNeg = false;
+}
+HugeNum::HugeNum(const HugeNum& B) {
+	
+	
+	I.resize(B.I.size());
+	isNeg = B.isNeg;
+	I = B.I;
+	
+}
+
 bool isDigit(char n) {
 	return n >= '0' or n <= '9';
 }
@@ -280,4 +292,14 @@ HugeNum HugeNum::operator-() const {
 		R.isNeg = true;
 
 	return R;
+}
+
+HugeNum& HugeNum::operator=(const HugeNum& B) {
+	if (this == &B)
+		return *this; 
+
+	isNeg = B.isNeg;
+	I = B.I; 
+
+	return *this;
 }

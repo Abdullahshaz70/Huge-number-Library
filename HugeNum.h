@@ -27,7 +27,8 @@ class HugeNum
 	int operator[](int index)const;
 
 public:
-	
+	HugeNum();
+	HugeNum(const HugeNum& B);
 	HugeNum(int size);
 	HugeNum(int size, int val);
 	HugeNum(ifstream& rdr);
@@ -50,6 +51,7 @@ public:
 	HugeNum& operator+=(const HugeNum& B);
 	HugeNum& operator-=(const HugeNum& B);
 	HugeNum operator-() const;
+	HugeNum& operator=(const HugeNum&);
 
 
 };

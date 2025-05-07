@@ -1,7 +1,7 @@
 #include"HugeNum.h"
 using namespace std;
 
-int main1() {
+int main() {
 	//Alocation
 	ifstream rdr("a.txt");
 	int size;
@@ -21,7 +21,11 @@ int main1() {
 
 
 
+    HugeNum S = R;
 
+    cout << endl << endl;
+
+    cout << S << endl;
 
 
 
@@ -77,7 +81,7 @@ int main1() {
 
 
 
-int main() {
+int main78() {
     // === File Input ===
     ifstream rdr("a.txt");
     ofstream wtr("b.txt");

@@ -23,7 +23,9 @@ int main1() {
 
     cout << "S: " << S << endl << endl;
 
+    HugeNum T = -(*H[0]);
 
+    cout << T << endl << endl;
 
   
 

@@ -65,8 +65,8 @@ void HugeNum::divideByTwo(HugeNum& num) {
 
 ostream& operator<<(ostream& h, const HugeNum& T) {
 
-		if (T.isNeg)
-			cout << "-";
+	if (!(T.I.size() == 1 and T.I[0] == 0) and T.isNeg) 
+		cout << "-";
 
 	for (int i = 0; i < T.I.size(); i++)
 		h << T.I[T.I.size() - i - 1];

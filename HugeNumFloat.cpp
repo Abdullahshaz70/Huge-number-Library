@@ -54,7 +54,6 @@ HugeNumFloat::HugeNumFloat(ifstream& rdr) {
 	for(int i = 0 ; i < numerator.I.size()-decimalPlaces ; i++)
 		denominator.I.insert(denominator.I.begin() , i , 0 );
 
-	//numerator.trim();
 }
 
 ostream& operator<<(ostream& h, const HugeNumFloat& A) {
@@ -76,6 +75,49 @@ ostream& operator<<(ostream& h, const HugeNumFloat& A) {
 }
 
 
+HugeNumFloat::HugeNumFloat(const HugeNumFloat& B) {
+	*this = B;
+}
+istream& operator>>(istream& h, HugeNumFloat& B) {
+	B.isNeg = false;
+	string line;
+	h >> line;
+
+	int startIndex = 0;
+
+	if (line[0] == '-') {
+		B.isNeg = true;
+		startIndex = 1;
+		B.numerator.resize(line.size() - 1);
+	}
+	else
+		B.numerator.resize(line.size());
+
+	B.decimalPlaces = line.find('.');
+
+	if (B.decimalPlaces != string::npos) {
+		line.erase(B.decimalPlaces, 1);
+		if (B.isNeg)
+			B.decimalPlaces = B.decimalPlaces - 1;
+		B.numerator.resize(B.numerator.Size() - 1);
+	}
+
+
+	for (int i = 0; i < B.numerator.Size(); i++)
+		B.numerator.setElement(B.numerator.Size() - 1 - i, line[i + startIndex] - '0');
+		//B.numerator.I[numerator.I.size() - 1 - i] = line[i + startIndex] - '0';
+
+
+	//B.denominator.I.push_back(1);
+	B.denominator.pushDigit(1);
+
+	for (int i = 0; i < B.numerator.Size() - B.decimalPlaces; i++)
+		B.denominator.resize(B.numerator.Size() - B.decimalPlaces, 0);
+		//B.denominator.I.insert(denominator.I.begin(), i, 0);
+
+
+	return h;
+}
 
 
 //HugeNumFloat HugeNumFloat::operator+(const HugeNumFloat&)const {
@@ -117,7 +159,6 @@ bool HugeNumFloat::operator>(const HugeNumFloat& B) const {
 bool HugeNumFloat::operator!=(const HugeNumFloat& B) const {
 	return !this->EqualByQuantity(B);
 }
-
 bool HugeNumFloat::operator<=(const HugeNumFloat& B) const {
 	return this->LessByQuantity(B) or this->EqualByQuantity(B);
 }

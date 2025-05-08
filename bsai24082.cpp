@@ -82,7 +82,6 @@ int main1() {
 
 	return 0;
 }
-
 int main2() {
     // === File Input ===
     ifstream rdr("a.txt");
@@ -208,8 +207,13 @@ int main() {
     
 
     HugeNumFloat R = *H[0];
+    cout <<"R: " << R << endl;
 
-    cout << "R: " << R << endl;
+
+    HugeNumFloat F;
+    cin >> F;
+
+    cout << "F: " << F << endl;
 
 
     if (*H[0] < *H[1]) 
@@ -230,10 +234,11 @@ int main() {
     if (*H[0] >= *H[1])
         cout << "0 >= 1" << endl;
 
+
     
+    //Cleaning 
     for (int i = 0; i < size; i++) 
         delete H[i];
-    
     delete[] H;
 
     rdr.close();

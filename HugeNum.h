@@ -30,18 +30,32 @@ class HugeNum
 	bool isOdd(const HugeNum& num);
 	void divideByTwo(HugeNum& num);
 	
+	void trim();
 	
 public:
 
-	void trim();
 	int getElement(int i)const  {
 		return I[i];
 	}
-
 	int Size() const {
 		return I.size();
 	}
-
+	void setElement(int index, int value) {
+		if (index < I.size())
+			I[index] = value;
+	}
+	void pushDigit(int digit) {
+		I.push_back(digit);
+	}
+	void clear() {
+		I.clear();
+	}
+	void resize(int newSize) {
+		I.resize(newSize);
+	}
+	void resize(int newSize , int val) {
+		I.resize(newSize , val);
+	}
 
 	HugeNum();
 	HugeNum(const HugeNum& B);

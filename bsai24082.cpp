@@ -1,4 +1,5 @@
 #include"HugeNum.h"
+#include"HugeNumFloat.h"
 using namespace std;
 
 int main1() {
@@ -82,7 +83,7 @@ int main1() {
 	return 0;
 }
 
-int main() {
+int main2() {
     // === File Input ===
     ifstream rdr("a.txt");
     ofstream wtr("b.txt");
@@ -121,15 +122,13 @@ int main() {
 
         // Division and Modulus
         cout << "\n=== Division and Modulus ===" << endl;
-        try {
+      
             HugeNum quotient = *H[0] / *H[1];
             HugeNum remainder = *H[0] % *H[1];
             cout << "H[0] / H[1] = " << quotient << endl;
             cout << "H[0] % H[1] = " << remainder << endl;
-        }
-        catch (const runtime_error& e) {
-            cout << "Error: " << e.what() << endl;
-        }
+      
+           
 
         // Comparisons
         cout << "\n=== Comparisons ===" << endl;
@@ -158,21 +157,20 @@ int main() {
         *H[0] *= *H[1];
         cout << "H[0] *= H[1] = " << *H[0] << endl;
 
-        try {
+        
             *H[0] /= *H[1];
             cout << "H[0] /= H[1] = " << *H[0] << endl;
-        }
-        catch (const runtime_error& e) {
-            cout << "Division by zero error in '/=': " << e.what() << endl;
-        }
+       
+            cout << "Division by zero error in '/=': " << endl;
+        
 
-        try {
+    
             *H[0] %= *H[1];
             cout << "H[0] %= H[1] = " << *H[0] << endl;
-        }
-        catch (const runtime_error& e) {
-            cout << "Modulo by zero error in '%=': " << e.what() << endl;
-        }
+        
+      
+            cout << "Modulo by zero error in '%=': " << endl;
+        
 
         // Writing results to file
         cout << "\n=== Writing to Output File ===" << endl;
@@ -190,5 +188,54 @@ int main() {
     wtr.close();
 
     cout << "\n=== Program Completed Successfully ===" << endl;
+    return 0;
+}
+
+int main() {
+
+    ifstream rdr("a.txt");
+    int size;
+    HugeNumFloat** H;
+    rdr >> size;
+    H = new HugeNumFloat * [size] {};
+    for (int i = 0; i < size; i++)
+        H[i] = new HugeNumFloat(rdr);
+
+
+    cout << "HugeFloat Objects from File:" << endl;
+    for (int i = 0; i < size; i++) 
+        cout << "H[" << i << "] = " << *H[i] << endl;
+    
+
+    HugeNumFloat R = *H[0];
+
+    cout << "R: " << R << endl;
+
+
+    if (*H[0] < *H[1]) 
+        cout << "0 < 1" << endl;
+  
+    if (*H[0] > *H[1])
+        cout << "0 > 1" << endl;
+
+    if (*H[0] == *H[1])
+        cout << "0 == 1" << endl;
+
+    if (*H[0] != *H[1])
+        cout << "0 != 1" << endl;
+
+    if (*H[0] <= *H[1])
+        cout << "0 <= 1" << endl;
+
+    if (*H[0] >= *H[1])
+        cout << "0 >= 1" << endl;
+
+    
+    for (int i = 0; i < size; i++) 
+        delete H[i];
+    
+    delete[] H;
+
+    rdr.close();
     return 0;
 }

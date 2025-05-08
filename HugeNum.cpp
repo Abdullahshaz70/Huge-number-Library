@@ -125,6 +125,8 @@ void HugeNum::trim() {
 	}
 }
 
+
+
 HugeNum HugeNum::AddByQuantity(const HugeNum& B)const  {
 
 	int maxSize = max(I.size(), B.I.size());

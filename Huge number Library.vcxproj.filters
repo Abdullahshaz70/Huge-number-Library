@@ -18,12 +18,18 @@
     <ClInclude Include="HugeNum.h">
       <Filter>Header Files</Filter>
     </ClInclude>
+    <ClInclude Include="HugeNumFloat.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="HugeNum.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
     <ClCompile Include="bsai24082.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="HugeNumFloat.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
   </ItemGroup>

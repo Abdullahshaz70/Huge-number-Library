@@ -3,6 +3,7 @@
 #include<string>
 #include<fstream>
 #include<iostream>
+#include<sstream>
 using namespace std;
 class HugeNum
 {
@@ -10,9 +11,9 @@ class HugeNum
 	vector <int> I;
 	bool isNeg;
 
+	friend class HugeNumFloat;
 	friend ostream& operator<<(ostream&, const HugeNum&);
 	friend istream& operator>>(istream&,  HugeNum&);
-	void trim();
 
 	void print()const;
 
@@ -31,6 +32,16 @@ class HugeNum
 	
 	
 public:
+
+	void trim();
+	int getElement(int i)const  {
+		return I[i];
+	}
+
+	int Size() const {
+		return I.size();
+	}
+
 
 	HugeNum();
 	HugeNum(const HugeNum& B);

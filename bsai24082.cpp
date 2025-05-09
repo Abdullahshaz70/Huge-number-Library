@@ -190,7 +190,7 @@ int main2() {
     return 0;
 }
 
-int main() {
+int main3() {
 
     ifstream rdr("a.txt");
     int size;
@@ -242,5 +242,85 @@ int main() {
     delete[] H;
 
     rdr.close();
+    return 0;
+}
+
+void testOperators(HugeNumFloat A, HugeNumFloat B) {
+    
+    cout << "Testing Addition and Assignment Operators" << endl;
+    HugeNumFloat result = A + B;
+    cout << "A + B = " << result << endl;
+
+    cout << "Testing Subtraction and Assignment Operators" << endl;
+    result = A - B;
+    cout << "A - B = " << result << endl;
+
+    cout << "Testing Multiplication and Assignment Operators" << endl;
+    result = A * B;
+    cout << "A * B = " << result << endl;
+
+    if (B != HugeNumFloat(1,0)) {
+        result = A / B;
+        cout << "A / B = " << result << endl;
+    }
+    else {
+        cout << "Division by zero encountered." << endl;
+    }
+
+    A += B;
+    cout << "A += B: " << A << endl;
+
+
+    A /= B;
+    cout << "A /= B: " << A << endl;
+
+
+    cout << "Testing Increment Operators" << endl;
+    ++A;
+    cout << "++A: " << A << endl;
+    A++;
+    cout << "A++: " << A << endl;
+
+    A -= B;
+    cout << "A -= B: " << A << endl;
+
+    cout << "Testing Decrement Operators" << endl;
+    --A;
+    cout << "--A: " << A << endl;
+    A--;
+    cout << "A--: " << A << endl;
+
+    
+  
+    A *= B;
+    cout << "A *= B: " << A << endl;
+
+    cout << "Testing Division and Assignment Operators" << endl;
+   
+
+    cout << "Testing Comparison Operators" << endl;
+    cout << "A == B: " << (A == B) << endl;
+    cout << "A != B: " << (A != B) << endl;
+    cout << "A < B: " << (A < B) << endl;
+    cout << "A > B: " << (A > B) << endl;
+    cout << "A <= B: " << (A <= B) << endl;
+    cout << "A >= B: " << (A >= B) << endl;
+}
+
+int main() {
+    ifstream inputFile("a.txt");
+    if (!inputFile) {
+        cerr << "Error opening file." << endl;
+        return 1;
+    }
+
+    HugeNumFloat A, B;
+    while (inputFile >> A >> B) {
+        cout << "Testing with A = " << A << " and B = " << B << endl;
+        testOperators(A, B);
+        cout << "----------------------------------------" << endl;
+    }
+
+    inputFile.close();
     return 0;
 }

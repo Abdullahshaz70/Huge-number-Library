@@ -15,19 +15,11 @@ class HugeNumFloat
 
 	bool LessByQuantity(const HugeNumFloat& B)const {
 
-		/*if (numerator.I.size() != B.numerator.I.size())
-			return numerator.I.size() < B.numerator.I.size();
-
-		for (int i = B.numerator.I.size() - 1; i >= 0; i--) {
-			if (numerator.I[i] != B.numerator.I[i])
-				return numerator.I[i] < B.numerator.I[i];
-		}
-
-		return false;*/
 
 		if (isNeg != B.isNeg) 
 			return isNeg; 
-
+		if (numerator.Size() == 0 or B.numerator.Size() == 0)
+			return true;
 
 		int thisIntLength = numerator.I.size() - decimalPlaces;
 		int BIntLength = B.numerator.I.size() - B.decimalPlaces;
@@ -66,7 +58,40 @@ class HugeNumFloat
 	bool EqualByQuantity(const HugeNumFloat& B)const {
 		return !LessByQuantity(B) and !B.LessByQuantity(*this);
 	}
-				
+
+
+	HugeNum GCD(const HugeNum& A, const HugeNum& B) {
+		HugeNum a = A.Abs();
+		HugeNum b = B.Abs();
+
+		if ((a.Size() == 1 and a.getElement(0) == 0) and  (b.Size() == 1 and b.getElement(0) == 0))
+			return HugeNum(0); 
+
+		if (a.Size() == 1 and  a.getElement(0) == 0) 
+			return b;
+		
+		if (b.Size() == 1 and b.getElement(0) == 0) 
+			return a;
+		
+
+		while (!(b.Size() == 1 and b.getElement(0) == 0) and b.Size()!=0) {
+			HugeNum temp = b;
+			b = a % b;
+			a = temp;
+		}
+
+		return a;
+	}
+	HugeNum LCM(HugeNum& A, HugeNum& B) {
+		HugeNum gcd = GCD(A, B);
+		HugeNum absProduct = A * B;
+
+		if (gcd.Size() == 1 and gcd.getElement(0) == 0) {
+			return HugeNum(0);
+		}
+
+		return absProduct / gcd;
+	}
 
 public:	
 	HugeNumFloat();
@@ -75,11 +100,25 @@ public:
 	HugeNumFloat(int size , int val);
 	HugeNumFloat(const HugeNumFloat& );
 
-	HugeNumFloat operator+(const HugeNumFloat&)const;
-	HugeNumFloat operator-(const HugeNumFloat&)const;
-	HugeNumFloat operator*(const HugeNumFloat& B);
-	HugeNumFloat operator/(const HugeNumFloat& B);
+	HugeNumFloat operator+(HugeNumFloat&);
+	HugeNumFloat& operator+=(HugeNumFloat& B);
+
+	HugeNumFloat& operator++();
+	HugeNumFloat operator++(int);
+
+	HugeNumFloat& operator--();
+	HugeNumFloat operator--(int);
+
+	HugeNumFloat operator-(HugeNumFloat&);
+	HugeNumFloat& operator-=(HugeNumFloat& B);
 	
+	HugeNumFloat operator*(HugeNumFloat& B);
+	HugeNumFloat operator*=(HugeNumFloat& B);
+	
+	HugeNumFloat operator/(HugeNumFloat& B);
+	HugeNumFloat operator/=(HugeNumFloat& B);
+	
+
 	HugeNumFloat& operator=(const HugeNumFloat&);
 
 	bool operator==(const HugeNumFloat& B) const;

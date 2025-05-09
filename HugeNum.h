@@ -35,6 +35,8 @@ class HugeNum
 public:
 
 	int getElement(int i)const  {
+		if (i >= I.size())
+			return 0;
 		return I[i];
 	}
 	int Size() const {
@@ -56,8 +58,17 @@ public:
 	void resize(int newSize , int val) {
 		I.resize(newSize , val);
 	}
+	HugeNum Multiply(HugeNum& A, HugeNum& B) {
+		return A * B;
+	}
+	HugeNum Abs() const {
+		HugeNum result = *this;
+		result.isNeg = false;
+		return result;
+	}
 
 	HugeNum();
+
 	HugeNum(const HugeNum& B);
 	HugeNum(int size);
 	HugeNum(int size, int val);

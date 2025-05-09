@@ -321,7 +321,7 @@ HugeNum& HugeNum::operator=(const HugeNum& B) {
 HugeNum HugeNum::operator*(const HugeNum& B) {
 	HugeNum A = *this;
 	HugeNum B_copy = B;
-	HugeNum R(1, 0);
+	HugeNum R(0, 0);
 
 	bool h = (A.isNeg != B_copy.isNeg);
 
@@ -340,7 +340,7 @@ HugeNum HugeNum::operator*(const HugeNum& B) {
 HugeNum HugeNum::operator/(const HugeNum& B) {
 	HugeNum dividend = *this;
 	HugeNum divisor = B;
-	HugeNum Q = HugeNum(1, 0);
+	HugeNum Q = HugeNum(0, 0);
 
 	bool h = (isNeg != B.isNeg);
 
@@ -374,36 +374,33 @@ HugeNum HugeNum::operator/(const HugeNum& B) {
 HugeNum HugeNum::operator%(const HugeNum& B) {
 	HugeNum dividend = *this;
 	HugeNum divisor = B;
-	HugeNum Q = HugeNum(1, 0);
 
-	bool h = (isNeg != B.isNeg);
+	if (B.I.size() == 1 and B.I[0] == 0) {
+		throw std::invalid_argument("Division by zero in modulus operation.");
+	}
 
-	if (B.I.size() == 1 and B.I[0] == 0)
-		return HugeNum(1, 0);
-	if (dividend.I.size() == 1 and dividend.I[0] == 0)
-		return Q;
+	if (dividend.I.size() == 1 and dividend.I[0] == 0) 
+		return HugeNum(0, 0); 
+	
+
 
 	dividend.isNeg = false;
 	divisor.isNeg = false;
 
 	while (dividend >= divisor) {
-
 		HugeNum tempDivisor = divisor;
-		HugeNum tempQuotient(1, 1);
 
 		while (dividend >= (tempDivisor + tempDivisor)) {
 			tempDivisor += tempDivisor;
-			tempQuotient += tempQuotient;
 		}
 
 		dividend -= tempDivisor;
-		Q += tempQuotient;
-
 	}
-	dividend.isNeg = isNeg;
+
+	
+	dividend.isNeg = this->isNeg;
 	dividend.trim();
 	return dividend;
-
 }
 
 HugeNum& HugeNum::operator*=(const HugeNum& B) {
@@ -418,3 +415,39 @@ HugeNum& HugeNum::operator%=(const HugeNum& B) {
 	*this = *this % B;
 	return *this;
 }
+
+
+//HugeNum HugeNum::operator%(const HugeNum& B) {
+//	HugeNum dividend = *this;
+//	HugeNum divisor = B;
+//	HugeNum Q = HugeNum(1, 0);
+//
+//	bool h = (isNeg != B.isNeg);
+//
+//	if (B.I.size() == 1 and B.I[0] == 0)
+//		return HugeNum(1, 0);
+//	if (dividend.I.size() == 1 and dividend.I[0] == 0)
+//		return Q;
+//
+//	dividend.isNeg = false;
+//	divisor.isNeg = false;
+//
+//	while (dividend >= divisor) {
+//
+//		HugeNum tempDivisor = divisor;
+//		HugeNum tempQuotient(1, 1);
+//
+//		while (dividend >= (tempDivisor + tempDivisor)) {
+//			tempDivisor += tempDivisor;
+//			tempQuotient += tempQuotient;
+//		}
+//
+//		dividend -= tempDivisor;
+//		Q += tempQuotient;
+//
+//	}
+//	dividend.isNeg = isNeg;
+//	dividend.trim();
+//	return dividend;
+//
+//}

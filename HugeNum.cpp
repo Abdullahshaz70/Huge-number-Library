@@ -348,7 +348,10 @@ HugeNum HugeNum::operator/(const HugeNum& B) {
 		return HugeNum(1, 0);
 	if (dividend.I.size() == 1 and dividend.I[0] == 0)
 		return Q;
-
+	if (B.Size() == 1 and B.I[0] == 1) {
+		trim();
+		return *this;
+	}
 	dividend.isNeg = false;
 	divisor.isNeg = false;
 

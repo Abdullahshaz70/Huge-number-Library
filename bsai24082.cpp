@@ -324,3 +324,13 @@ int main() {
     inputFile.close();
     return 0;
 }
+
+int main5() {
+    ifstream rdr("a.txt");
+    HugeNumFloat A;
+    rdr >> A;
+
+    cout << A;
+
+    return 0;
+}

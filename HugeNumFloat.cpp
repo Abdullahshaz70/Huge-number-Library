@@ -133,6 +133,11 @@ istream& operator>>(istream& h, HugeNumFloat& B) {
 
 	B.decimalPlaces = decimalIndex ;
 
+	HugeNum gcd = B.GCD(B.numerator, B.denominator);
+
+	B.numerator = B.numerator / gcd;
+	B.denominator = B.denominator / gcd;
+
 	return h;
 }
 
